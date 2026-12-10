@@ -1,0 +1,140 @@
+﻿<Window x:Class="WpfAppWarehouseAccounting1.Views.Windows.ConfiguratorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Конфигуратор ПК" Height="700" Width="800"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Style="{StaticResource HeaderBorder}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" VerticalAlignment="Stretch">
+                    <TextBlock Text="Конфигуратор ПК" FontSize="28" FontWeight="Bold" 
+                               Foreground="White" Height="36" RenderTransformOrigin="0.498,0.004"/>
+                    <TextBlock Text="Соберите идеальный компьютер" FontSize="14" 
+                               Foreground="#E3F2FD" Opacity="0.9"/>
+                </StackPanel>
+
+                <Image Grid.Column="1" Source="pack://application:,,,/Resources/logo.png" 
+                       Width="80" Height="80" Margin="20,-2,0,52"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="0" Background="White" Margin="20,100,20,10" 
+                CornerRadius="8" Padding="15" Effect="{StaticResource CardShadow}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Название сборки:" FontSize="14" FontWeight="Bold" 
+                           VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <TextBox x:Name="txtBuildName" Width="300" Height="30" 
+                         FontSize="14" Padding="10,5"/>
+            </StackPanel>
+        </Border>
+
+
+        <Border Grid.Row="1" Background="White" Margin="20,10,20,10" 
+                CornerRadius="8" Effect="{StaticResource CardShadow}">
+            <DataGrid x:Name="dgComponents" AutoGenerateColumns="False"
+                      IsReadOnly="True" CanUserAddRows="False"
+                      Background="Transparent" BorderThickness="0"
+                      HeadersVisibility="Column"
+                      GridLinesVisibility="Horizontal"
+                      RowBackground="White"
+                      AlternatingRowBackground="#F8F9FA">
+                <DataGrid.ColumnHeaderStyle>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#E3F2FD"/>
+                        <Setter Property="Foreground" Value="#1565C0"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                        <Setter Property="FontSize" Value="14"/>
+                        <Setter Property="Padding" Value="10,8"/>
+                    </Style>
+                </DataGrid.ColumnHeaderStyle>
+                <DataGrid.CellStyle>
+                    <Style TargetType="DataGridCell">
+                        <Setter Property="Padding" Value="10,8"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                    </Style>
+                </DataGrid.CellStyle>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Комплектующее" Binding="{Binding SlotName}" Width="200">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <Setter Property="Foreground" Value="#555555"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="Выбрано" Binding="{Binding SelectedName}" Width="*"/>
+                    <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat={}{0:F2} ₽}" Width="120">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Right"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <Setter Property="Foreground" Value="#2E7D32"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                    <DataGridTemplateColumn Header="Выбрать" Width="100">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="..." Width="60" Height="25" 
+                                        Tag="{Binding}" Click="SelectComponent_Click"
+                                        Style="{StaticResource ModernButton}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <Border Grid.Row="2" Background="#E3F2FD" Padding="15" Margin="0,15,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel>
+                    <TextBlock Text="Себестоимость:" FontSize="12" Foreground="Gray"/>
+                    <TextBlock x:Name="txtCostPrice" Text="0.00 ₽" FontSize="16" FontWeight="Bold" 
+                       Foreground="#757575" Margin="0,0,0,10"/>
+
+                    <TextBlock Text="Наценка (%):" FontSize="12" Foreground="Gray" Margin="0,0,0,5"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBox x:Name="txtProfitPercent" Width="100" Height="30" FontSize="16"
+                         TextAlignment="Right" Padding="5"
+                         TextChanged="ProfitPercent_TextChanged"/>
+                        <TextBlock Text="%" FontSize="16" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                    </StackPanel>
+                    <TextBlock Text="💰 Цена для клиента:" FontSize="12" Foreground="Gray" Margin="0,0,0,5"/>
+                    <TextBox x:Name="txtClientPrice" Width="250" Height="40" FontSize="24" FontWeight="Bold"
+                     HorizontalAlignment="Left" Margin="0,0,0,5"
+                     TextAlignment="Right" Padding="10,5,10,5"
+                     BorderBrush="#1565C0" BorderThickness="2"
+                     TextChanged="ClientPrice_TextChanged"/>
+
+   
+                    <TextBlock x:Name="txtProfit" Text="Наценка: 0.00 ₽ (0%)" FontSize="14" 
+                       Foreground="#2E7D32" FontWeight="Bold"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <Button Content="Сохранить сборку" Width="140" Height="35" 
+                    Margin="0,0,0,10" Click="SaveBuild_Click"/>
+                    <Button Content="Закрыть" Width="100" Height="35" Click="Close_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

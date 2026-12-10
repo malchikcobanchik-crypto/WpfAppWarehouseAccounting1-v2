@@ -1,0 +1,11 @@
+﻿[
+  {
+    "Id": 1,
+    "ProductId": 1,
+    "ProductName": "Тестовый товар",
+    "Type": 0,
+    "Quantity": 10,
+    "Date": "2024-01-15T10:30:00",
+    "Comment": "Поставка"
+  }
+]

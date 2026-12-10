@@ -1,0 +1,20 @@
+﻿[
+  {
+    "Id": 1,
+    "ProductId": 1,
+    "ProductName": "������� ASUS",
+    "Type": 0,
+    "Quantity": 10,
+    "Date": "2026-01-15T10:30:00",
+    "Comment": "������ ��������"
+  },
+  {
+    "Id": 2,
+    "ProductId": 1,
+    "ProductName": "������� ASUS",
+    "Type": 1,
+    "Quantity": 5,
+    "Date": "2026-01-16T14:20:00",
+    "Comment": "�������"
+  }
+]
