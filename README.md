@@ -194,9 +194,11 @@ erDiagram
         int next_operation_id
     }
     PRODUCTS ||--o{ OPERATIONS : "ProductId"
-```mermaid
 
-### 🗄️ Таблицы базы данных
+
+## 🗄️ Структура базы данных
+
+База данных PostgreSQL содержит 4 таблицы:
 
 | № | Таблица | Поле | Тип | Описание |
 |---|---------|------|-----|----------|
@@ -224,8 +226,6 @@ erDiagram
 | 22 | **Settings** | Id | integer (PK) | Всегда равен 1 |
 | 23 | **Settings** | NextProductId | integer | Следующий ID товара |
 | 24 | **Settings** | NextOperationId | integer | Следующий ID операции |
-
----
 
 ### 📊 Данные в PostgreSQL (pgAdmin)
 
