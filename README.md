@@ -151,113 +151,7 @@
 ---
 
 ## 📁 Структура проекта
-WpfAppWarehouseAccounting/
-|
-+-- src/
-|   +-- WpfAppWarehouseAccounting/
-|   |   +-- Core/
-|   |   |   +-- Commands/
-|   |   |   |   +-- RelayCommand.cs          # Реализация ICommand для MVVM
-|   |   |   +-- Converters/
-|   |   |   |   +-- OperationTypeConverter.cs # 0→"Приход", 1→"Расход"
-|   |   |   |   +-- UtcToLocalConverter.cs    # UTC ↔ локальное время
-|   |   |   +-- Helpers/
-|   |   |       +-- NumberHelper.cs           # Число прописью (NumberToWordsRu)
-|   |   |
-|   |   +-- Data/
-|   |   |   +-- Context/
-|   |   |   |   +-- WarehouseDbContext.cs     # Контекст EF Core (5 DbSet + Fluent API)
-|   |   |   +-- Migrations/
-|   |   |   |   +-- 20261210094016_InitialCreate.cs
-|   |   |   |   +-- 20261210133829_ChangeQuantityToDecimal.cs
-|   |   |   |   +-- WarehouseDbContextModelSnapshot.cs
-|   |   |   +-- Services/
-|   |   |       +-- SqlDataService.cs         # CRUD через PostgreSQL
-|   |   |       +-- DataService.cs            # Работа с JSON (устаревший)
-|   |   |
-|   |   +-- Models/
-|   |   |   +-- Entities/
-|   |   |   |   +-- Product.cs                # Товар (Name, Category, Price, Stock)
-|   |   |   |   +-- Operation.cs              # Операция прихода/расхода
-|   |   |   |   +-- Category.cs               # Категория товара
-|   |   |   |   +-- PcBuild.cs                # Сборка ПК + BuildComponent
-|   |   |   +-- Settings/
-|   |   |       +-- IdSettings.cs             # Счётчики NextProductId, NextOperationId
-|   |   |
-|   |   +-- Services/
-|   |   |   +-- Business/
-|   |   |   |   +-- DocumentGenerator.cs      # Генерация Word (накладная, гарантия)
-|   |   |   +-- BackupService.cs              # Резервное копирование и восстановление
-|   |   |
-|   |   +-- ViewModels/
-|   |   |   +-- WarehouseViewModel.cs         # Главная ViewModel (MVVM)
-|   |   |
-|   |   +-- Views/
-|   |   |   +-- Windows/
-|   |   |   |   +-- MainWindow.xaml           # Главное окно
-|   |   |   |   +-- MainWindow.xaml.cs
-|   |   |   |   +-- ConfiguratorWindow.xaml   # Окно конфигуратора ПК
-|   |   |   |   +-- BuildViewerWindow.xaml    # Просмотр сохранённых сборок
-|   |   |   +-- Dialogs/
-|   |   |       +-- ProductDialog.xaml        # Диалог товара
-|   |   |       +-- OperationDialog.xaml      # Диалог операции
-|   |   |       +-- CategoryDialog.xaml       # Диалог категорий
-|   |   |
-|   |   +-- Resources/
-|   |   |   +-- Images/
-|   |   |   |   +-- logo.png
-|   |   |   +-- Styles/
-|   |   |       +-- AppStyles.xaml            # Глобальные XAML стили
-|   |   |
-|   |   +-- Templates/
-|   |   |   +-- Invoice.docx                  # Шаблон накладной
-|   |   |   +-- Warranty.docx                 # Шаблон гарантийного талона
-|   |   |
-|   |   +-- App.xaml                          # Точка входа
-|   |   +-- App.xaml.cs                       # Конфигурация Npgsql timestamp
-|   |   +-- WpfAppWarehouseAccounting.csproj  # .NET 8.0, WPF
-|   |
-|   +-- WpfAppWarehouseAccounting.Tests/
-|       +-- Models/
-|       |   +-- ProductTests.cs               # 6 тестов
-|       |   +-- OperationTests.cs             # 4 теста
-|       |   +-- CategoryTests.cs              # 2 теста
-|       |   +-- PcBuildTests.cs               # 8 тестов
-|       +-- Converters/
-|       |   +-- ConverterTests.cs             # 7 тестов
-|       +-- WpfAppWarehouseAccounting.Tests.csproj  # xUnit 2.6.2, Moq 4.20.70
-|
-+-- docs/
-|   +-- Screenshots/
-|   |   +-- 01_main_window.png
-|   |   +-- 02_add_product.png
-|   |   +-- 03_operation_incoming.png
-|   |   +-- 03_operation_outgoing.png
-|   |   +-- 04_configurator.png
-|   |   +-- 05_saved_builds.png
-|   |   +-- 06_add_to_warehouse.png
-|   |   +-- 07_create_warranty_documents.png
-|   |   +-- 08_create_delete_edit_category.png
-|   |   +-- 09_create_backup.png
-|   |   +-- 10_undo_changes.png
-|   |   +-- 11_for_order.png
-|   |   +-- 12_test_result.png
-|   |   +-- 13_PG_Admin_tables.png
-|   |   +-- 14_er_diagram_sql.png
-|   +-- README.md                             # Полная техническая документация
-|
-+-- .github/
-|   +-- workflows/                            # CI/CD (опционально)
-|
-+-- .gitignore                                # bin, obj, .vs
-+-- .gitattributes                            # CRLF, diff
-+-- .aiexclude                                # Исключения для AI-IDE Windsurf
-+-- .windsurfrules                            # Правила для AI-агента Cascade
-+-- Setup.iss                                 # Скрипт установщика Inno Setup
-+-- Setup2.iss                                # Альтернативный скрипт установщика
-+-- WpfAppWarehouseAccounting.sln             # Файл решения Visual Studio
-+-- README.md                                 # Главная страница GitHub
----
+
 
 ## 🗄️ База данных
 
@@ -300,18 +194,17 @@ erDiagram
         int next_operation_id
     }
     PRODUCTS ||--o{ OPERATIONS : "ProductId"
-### Скриншот диаграммы из pgAdmin 4:
 
-![ER-диаграмма](https://raw.githubusercontent.com/malchikcobanchik-crypto/WpfAppWarehouseAccounting1-v2/master/Docs/Screenshots/14_er_diagram_sql.png)
+### 🗄️ Таблицы базы данных
 
-### Таблица «Categories» (Категории)
+#### Categories (Категории)
 
 | № | Поле | Тип | Описание |
 |---|------|-----|----------|
 | 1 | Id | integer (PK) | Уникальный идентификатор |
 | 2 | Name | varchar(100) | Название категории |
 
-### Таблица «Products» (Товары)
+#### Products (Товары)
 
 | № | Поле | Тип | Описание |
 |---|------|-----|----------|
@@ -322,7 +215,7 @@ erDiagram
 | 5 | MinStock | numeric(18,2) | Минимальный остаток |
 | 6 | CurrentStock | numeric(18,2) | Текущий остаток |
 
-### Таблица «Operations» (Операции)
+#### Operations (Операции)
 
 | № | Поле | Тип | Описание |
 |---|------|-----|----------|
@@ -334,7 +227,7 @@ erDiagram
 | 6 | Date | timestamp | Дата и время (UTC) |
 | 7 | Comment | varchar(500) | Комментарий |
 
-### Таблица «Builds» (Сборки ПК)
+#### Builds (Сборки ПК)
 
 | № | Поле | Тип | Описание |
 |---|------|-----|----------|
@@ -345,7 +238,7 @@ erDiagram
 | 5 | ClientPrice | numeric(18,2) | Цена для клиента |
 | 6 | ComponentsJson | text | Компоненты в формате JSON |
 
-### Таблица «Settings» (Настройки)
+#### Settings (Настройки)
 
 | № | Поле | Тип | Описание |
 |---|------|-----|----------|
@@ -353,7 +246,9 @@ erDiagram
 | 2 | NextProductId | integer | Следующий ID товара |
 | 3 | NextOperationId | integer | Следующий ID операции |
 
-### Данные в PostgreSQL (pgAdmin)
+---
+
+### 📊 Данные в PostgreSQL (pgAdmin)
 
 ![Данные в pgAdmin](https://raw.githubusercontent.com/malchikcobanchik-crypto/WpfAppWarehouseAccounting1-v2/master/Docs/Screenshots/13_PG_Admin_tables.png)
 
