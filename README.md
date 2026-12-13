@@ -154,7 +154,6 @@
 
 
 ## 🗄️ База данных
-
 ### Схема базы данных (ER-диаграмма)
 
 ```mermaid
@@ -194,7 +193,6 @@ erDiagram
         int next_operation_id
     }
     PRODUCTS ||--o{ OPERATIONS : "ProductId"
-
 
 ## 🗄️ Структура базы данных
 
