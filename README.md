@@ -151,40 +151,41 @@
 ---
 
 ## 📁 Структура проекта
-WpfAppWarehouseAccounting1/
-├── Models/                    # Модели данных
-│   ├── Product.cs             # Товар
-│   ├── Operation.cs           # Операция прихода/расхода
-│   ├── Category.cs            # Категория товара
-│   ├── PcBuild.cs             # Сборка ПК
-│   └── IdSettings.cs          # Настройки ID
-├── Data/                      # Работа с БД
-│   └── WarehouseDbContext.cs  # Контекст Entity Framework Core
-├── Services/                  # Бизнес-логика
-│   ├── SqlDataService.cs      # Работа с PostgreSQL
-│   ├── DataService.cs         # Работа с JSON (устаревший)
-│   └── DocumentGenerator.cs   # Генерация Word-документов
-├── ViewModels/                # MVVM ViewModel
-│   ├── WarehouseViewModel.cs  # Основная ViewModel
-│   └── RelayCommand.cs        # Реализация ICommand
-├── Views/                     # Пользовательский интерфейс
-│   ├── Windows/               # Основные окна
-│   └── Dialogs/               # Диалоговые окна
-├── Converters/                # XAML-конвертеры
-│   ├── OperationTypeConverter.cs
-│   └── UtcToLocalConverter.cs
-├── Migrations/                # Миграции EF Core
-├── Resources/                 # Ресурсы (логотип, стили)
-├── Docs/                      # Документация и фотоотчёт
-│   └── Screenshots/           # Скриншоты программы
-├── WpfAppWarehouseAccounting1.Tests/  # Юнит-тесты
-│   ├── Models/
-│   ├── Converters/
-│   └── ViewModels/
-├── .windsurfrules             # Правила для AI-IDE Windsurf
-├── .aiexclude                 # Исключения для AI
-└── README.md                  # Этот файл
-
+WpfAppWarehouseAccounting/
+├── src/
+│   ├── WpfAppWarehouseAccounting/
+│   │   ├── Core/
+│   │   │   ├── Commands/          # RelayCommand, ICommand
+│   │   │   ├── Converters/        # OperationTypeConverter, UtcToLocalConverter
+│   │   │   └── Helpers/           # Вспомогательные классы
+│   │   ├── Data/
+│   │   │   ├── Context/           # WarehouseDbContext
+│   │   │   ├── Migrations/        # EF Core миграции
+│   │   │   └── Services/          # SqlDataService, DataService (JSON)
+│   │   ├── Models/
+│   │   │   ├── Entities/          # Product, Category, Operation, PcBuild
+│   │   │   └── Settings/          # IdSettings
+│   │   ├── Services/
+│   │   │   ├── Business/          # Бизнес-логика
+│   │   │   └── DocumentGenerator.cs
+│   │   ├── ViewModels/
+│   │   │   └── WarehouseViewModel.cs
+│   │   ├── Views/
+│   │   │   ├── Windows/           # MainWindow.xaml и др.
+│   │   │   └── Dialogs/           # Диалоговые окна
+│   │   └── Resources/
+│   │       ├── Images/            # Логотипы
+│   │       └── Styles/            # XAML стили
+│   └── WpfAppWarehouseAccounting.Tests/
+│       ├── UnitTests/
+│       └── IntegrationTests/
+├── docs/
+│   ├── Screenshots/
+│   └── README.md
+├── .gitignore
+├── .aiexclude
+├── .windsurfrules
+└── WarehouseAccounting.sln
 ---
 
 ## 🗄️ База данных
