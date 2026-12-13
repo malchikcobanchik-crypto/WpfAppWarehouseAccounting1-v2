@@ -194,7 +194,7 @@ erDiagram
         int next_operation_id
     }
     PRODUCTS ||--o{ OPERATIONS : "ProductId"
-
+```mermaid
 
 ### 🗄️ Таблицы базы данных
 
