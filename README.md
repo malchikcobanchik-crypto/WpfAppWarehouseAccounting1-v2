@@ -6,7 +6,7 @@
 
 | № | Скриншот | Описание |
 |---|----------|----------|
-| 1 | ![Главное окно](./Docs/Screenshots/01_main_window.png) | Главное окно со списком товаров и статистикой |
+| 1 | ![Главное окно]((https://raw.githubusercontent.com/malchikcobanchik-crypto/WpfAppWarehouseAccounting1-v2/master/Docs/Screenshots/01_main_window.png)) | Главное окно со списком товаров и статистикой |
 | 2 | ![Добавление товара](./Docs/Screenshots/02_add_product.png) | Диалог добавления нового товара |
 | 3 | ![Приход](./Docs/Screenshots/03_operation_incoming.png) | Регистрация операции прихода |
 | 4 | ![Расход](./Docs/Screenshots/03_operation_outgoing.png) | Регистрация операции расхода |
