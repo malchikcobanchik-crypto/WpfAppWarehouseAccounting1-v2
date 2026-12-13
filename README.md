@@ -151,6 +151,30 @@
 ---
 
 ## 📁 Структура проекта
+- 📁 **src/WpfAppWarehouseAccounting/**
+  - 📁 **Core/**
+    - 📁 `Commands/` — `RelayCommand.cs`
+    - 📁 `Converters/` — `OperationTypeConverter.cs`, `UtcToLocalConverter.cs`
+    - 📁 `Helpers/` — `NumberHelper.cs`
+  - 📁 **Data/**
+    - 📁 `Context/` — `WarehouseDbContext.cs`
+    - 📁 `Migrations/`
+    - 📁 `Services/` — `SqlDataService.cs`, `DataService.cs`
+  - 📁 **Models/**
+    - 📁 `Entities/` — `Product.cs`, `Operation.cs`, `Category.cs`, `PcBuild.cs`
+    - 📁 `Settings/` — `IdSettings.cs`
+  - 📁 **Services/** — `DocumentGenerator.cs`, `BackupService.cs`
+  - 📁 **ViewModels/** — `WarehouseViewModel.cs`
+  - 📁 **Views/**
+    - 📁 `Windows/` — `MainWindow`, `ConfiguratorWindow`, `BuildViewerWindow`
+    - 📁 `Dialogs/` — `ProductDialog`, `OperationDialog`, `CategoryDialog`
+  - 📁 **Resources/** — `Images/`, `Styles/`
+  - 📁 **Templates/** — `Invoice.docx`, `Warranty.docx`
+  - `App.xaml`, `App.xaml.cs`, `*.csproj`
+- 📁 **src/WpfAppWarehouseAccounting.Tests/** — xUnit + Moq (27 тестов)
+- 📁 **docs/Screenshots/** — 14 скриншотов
+- 📄 `Setup.iss`, `Setup2.iss` — установщик Inno Setup
+- 📄 `.windsurfrules`, `.aiexclude` — правила для AI-IDE
 
 ## 🗄️ Структура базы данных
 
