@@ -152,48 +152,6 @@
 
 ## 📁 Структура проекта
 
-
-## 🗄️ База данных
-### Схема базы данных (ER-диаграмма)
-
-```mermaid
-erDiagram
-    CATEGORIES {
-        int id PK
-        varchar name
-    }
-    PRODUCTS {
-        int id PK
-        varchar name
-        varchar category
-        decimal price
-        decimal min_stock
-        decimal current_stock
-    }
-    OPERATIONS {
-        int id PK
-        int product_id FK
-        varchar product_name
-        int type
-        decimal quantity
-        timestamp date
-        varchar comment
-    }
-    BUILDS {
-        int id PK
-        varchar name
-        timestamp created_date
-        decimal total_price
-        decimal client_price
-        text components_json
-    }
-    SETTINGS {
-        int id PK
-        int next_product_id
-        int next_operation_id
-    }
-    PRODUCTS ||--o{ OPERATIONS : "ProductId"
-
 ## 🗄️ Структура базы данных
 
 База данных PostgreSQL содержит 4 таблицы:
