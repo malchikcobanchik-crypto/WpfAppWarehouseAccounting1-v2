@@ -1,1 +1,0 @@
-# WpfAppWarehouseAccounting1
