@@ -152,115 +152,111 @@
 
 ## 📁 Структура проекта
 WpfAppWarehouseAccounting/
-│
-├── src/
-│ └── WpfAppWarehouseAccounting/
-│ ├── Core/
-│ │ ├── Commands/
-│ │ │ └── RelayCommand.cs # Реализация ICommand для MVVM
-│ │ ├── Converters/
-│ │ │ ├── OperationTypeConverter.cs # Конвертер типа операции (0→"Приход", 1→"Расход")
-│ │ │ └── UtcToLocalConverter.cs # Конвертер UTC ↔ локальное время
-│ │ └── Helpers/
-│ │ └── NumberHelper.cs # Число прописью (NumberToWordsRu)
-│ │
-│ ├── Data/
-│ │ ├── Context/
-│ │ │ └── WarehouseDbContext.cs # Контекст EF Core (5 DbSet + Fluent API)
-│ │ ├── Migrations/
-│ │ │ ├── 20261210094016_InitialCreate.cs
-│ │ │ ├── 20261210133829_ChangeQuantityToDecimal.cs
-│ │ │ └── WarehouseDbContextModelSnapshot.cs
-│ │ └── Services/
-│ │ ├── SqlDataService.cs # CRUD через PostgreSQL
-│ │ └── DataService.cs # Работа с JSON (устаревший, для миграции)
-│ │
-│ ├── Models/
-│ │ ├── Entities/
-│ │ │ ├── Product.cs # Товар (Name, Category, Price, Stock)
-│ │ │ ├── Operation.cs # Операция прихода/расхода
-│ │ │ ├── Category.cs # Категория товара
-│ │ │ └── PcBuild.cs # Сборка ПК + BuildComponent
-│ │ └── Settings/
-│ │ └── IdSettings.cs # Счётчики NextProductId, NextOperationId
-│ │
-│ ├── Services/
-│ │ ├── Business/
-│ │ │ └── DocumentGenerator.cs # Генерация Word (накладная, гарантия)
-│ │ └── BackupService.cs # Резервное копирование и восстановление
-│ │
-│ ├── ViewModels/
-│ │ ├── WarehouseViewModel.cs # Главная ViewModel (MVVM)
-│ │ └── RelayCommand.cs # Дубликат из Core/Commands
-│ │
-│ ├── Views/
-│ │ ├── Windows/
-│ │ │ ├── MainWindow.xaml # Главное окно
-│ │ │ ├── MainWindow.xaml.cs
-│ │ │ ├── ConfiguratorWindow.xaml # Окно конфигуратора ПК
-│ │ │ └── BuildViewerWindow.xaml # Просмотр сохранённых сборок
-│ │ └── Dialogs/
-│ │ ├── ProductDialog.xaml # Диалог добавления/редактирования товара
-│ │ ├── OperationDialog.xaml # Диалог операции прихода/расхода
-│ │ └── CategoryDialog.xaml # Диалог управления категориями
-│ │
-│ ├── Resources/
-│ │ ├── Images/
-│ │ │ └── logo.png # Логотип приложения
-│ │ └── Styles/
-│ │ └── AppStyles.xaml # Глобальные XAML стили
-│ │
-│ ├── Templates/
-│ │ ├── Invoice.docx # Шаблон накладной
-│ │ └── Warranty.docx # Шаблон гарантийного талона
-│ │
-│ ├── App.xaml # Точка входа приложения
-│ ├── App.xaml.cs # Конфигурация Npgsql timestamp
-│ └── WpfAppWarehouseAccounting.csproj # Файл проекта (.NET 8.0, WPF)
-│
-├── tests/
-│ └── WpfAppWarehouseAccounting.Tests/
-│ ├── Models/
-│ │ ├── ProductTests.cs # 6 тестов (TotalValue, NeedsOrder, PropertyChanged)
-│ │ ├── OperationTests.cs # 4 теста (enum, свойства)
-│ │ ├── CategoryTests.cs # 2 теста (Name, PropertyChanged)
-│ │ └── PcBuildTests.cs # 8 тестов (JSON, компоненты)
-│ ├── Converters/
-│ │ └── ConverterTests.cs # 7 тестов (OperationType, UTC↔Local)
-│ └── WpfAppWarehouseAccounting.Tests.csproj # xUnit 2.6.2, Moq 4.20.70
-│
-├── docs/
-│ ├── Screenshots/
-│ │ ├── 01_main_window.png # Главное окно программы
-│ │ ├── 02_add_product.png # Диалог добавления товара
-│ │ ├── 03_operation_incoming.png # Операция прихода
-│ │ ├── 03_operation_outgoing.png # Операция расхода
-│ │ ├── 04_configurator.png # Конфигуратор сборки ПК
-│ │ ├── 05_saved_builds.png # Список сохранённых сборок
-│ │ ├── 06_add_to_warehouse.png # Добавление сборки на склад
-│ │ ├── 07_create_warranty_documents.png # Генерация документов Word
-│ │ ├── 08_create_delete_edit_category.png # Управление категориями
-│ │ ├── 09_create_backup.png # Создание резервной копии
-│ │ ├── 10_undo_changes.png # Отмена последней операции
-│ │ ├── 11_for_order.png # Товары с критическим остатком
-│ │ ├── 12_test_result.png # Результаты 27 юнит-тестов
-│ │ ├── 13_PG_Admin_tables.png # Данные в PostgreSQL (pgAdmin)
-│ │ └── 14_er_diagram_sql.png # ER-диаграмма базы данных
-│ └── README.md # Полная техническая документация
-│
-├── .github/
-│ └── workflows/ # CI/CD (опционально)
-│
-├── .gitignore # Исключения Git (bin, obj, .vs)
-├── .gitattributes # Настройки Git (CRLF, diff)
-├── .aiexclude # Исключения для AI-IDE Windsurf
-├── .windsurfrules # Правила для AI-агента Cascade
-│
-├── Setup.iss # Скрипт установщика Inno Setup
-├── Setup2.iss # Альтернативный скрипт установщика
-│
-├── WpfAppWarehouseAccounting.sln # Файл решения Visual Studio
-└── README.md # Этот файл (главная страница GitHub)
+|
++-- src/
+|   +-- WpfAppWarehouseAccounting/
+|   |   +-- Core/
+|   |   |   +-- Commands/
+|   |   |   |   +-- RelayCommand.cs          # Реализация ICommand для MVVM
+|   |   |   +-- Converters/
+|   |   |   |   +-- OperationTypeConverter.cs # 0→"Приход", 1→"Расход"
+|   |   |   |   +-- UtcToLocalConverter.cs    # UTC ↔ локальное время
+|   |   |   +-- Helpers/
+|   |   |       +-- NumberHelper.cs           # Число прописью (NumberToWordsRu)
+|   |   |
+|   |   +-- Data/
+|   |   |   +-- Context/
+|   |   |   |   +-- WarehouseDbContext.cs     # Контекст EF Core (5 DbSet + Fluent API)
+|   |   |   +-- Migrations/
+|   |   |   |   +-- 20261210094016_InitialCreate.cs
+|   |   |   |   +-- 20261210133829_ChangeQuantityToDecimal.cs
+|   |   |   |   +-- WarehouseDbContextModelSnapshot.cs
+|   |   |   +-- Services/
+|   |   |       +-- SqlDataService.cs         # CRUD через PostgreSQL
+|   |   |       +-- DataService.cs            # Работа с JSON (устаревший)
+|   |   |
+|   |   +-- Models/
+|   |   |   +-- Entities/
+|   |   |   |   +-- Product.cs                # Товар (Name, Category, Price, Stock)
+|   |   |   |   +-- Operation.cs              # Операция прихода/расхода
+|   |   |   |   +-- Category.cs               # Категория товара
+|   |   |   |   +-- PcBuild.cs                # Сборка ПК + BuildComponent
+|   |   |   +-- Settings/
+|   |   |       +-- IdSettings.cs             # Счётчики NextProductId, NextOperationId
+|   |   |
+|   |   +-- Services/
+|   |   |   +-- Business/
+|   |   |   |   +-- DocumentGenerator.cs      # Генерация Word (накладная, гарантия)
+|   |   |   +-- BackupService.cs              # Резервное копирование и восстановление
+|   |   |
+|   |   +-- ViewModels/
+|   |   |   +-- WarehouseViewModel.cs         # Главная ViewModel (MVVM)
+|   |   |
+|   |   +-- Views/
+|   |   |   +-- Windows/
+|   |   |   |   +-- MainWindow.xaml           # Главное окно
+|   |   |   |   +-- MainWindow.xaml.cs
+|   |   |   |   +-- ConfiguratorWindow.xaml   # Окно конфигуратора ПК
+|   |   |   |   +-- BuildViewerWindow.xaml    # Просмотр сохранённых сборок
+|   |   |   +-- Dialogs/
+|   |   |       +-- ProductDialog.xaml        # Диалог товара
+|   |   |       +-- OperationDialog.xaml      # Диалог операции
+|   |   |       +-- CategoryDialog.xaml       # Диалог категорий
+|   |   |
+|   |   +-- Resources/
+|   |   |   +-- Images/
+|   |   |   |   +-- logo.png
+|   |   |   +-- Styles/
+|   |   |       +-- AppStyles.xaml            # Глобальные XAML стили
+|   |   |
+|   |   +-- Templates/
+|   |   |   +-- Invoice.docx                  # Шаблон накладной
+|   |   |   +-- Warranty.docx                 # Шаблон гарантийного талона
+|   |   |
+|   |   +-- App.xaml                          # Точка входа
+|   |   +-- App.xaml.cs                       # Конфигурация Npgsql timestamp
+|   |   +-- WpfAppWarehouseAccounting.csproj  # .NET 8.0, WPF
+|   |
+|   +-- WpfAppWarehouseAccounting.Tests/
+|       +-- Models/
+|       |   +-- ProductTests.cs               # 6 тестов
+|       |   +-- OperationTests.cs             # 4 теста
+|       |   +-- CategoryTests.cs              # 2 теста
+|       |   +-- PcBuildTests.cs               # 8 тестов
+|       +-- Converters/
+|       |   +-- ConverterTests.cs             # 7 тестов
+|       +-- WpfAppWarehouseAccounting.Tests.csproj  # xUnit 2.6.2, Moq 4.20.70
+|
++-- docs/
+|   +-- Screenshots/
+|   |   +-- 01_main_window.png
+|   |   +-- 02_add_product.png
+|   |   +-- 03_operation_incoming.png
+|   |   +-- 03_operation_outgoing.png
+|   |   +-- 04_configurator.png
+|   |   +-- 05_saved_builds.png
+|   |   +-- 06_add_to_warehouse.png
+|   |   +-- 07_create_warranty_documents.png
+|   |   +-- 08_create_delete_edit_category.png
+|   |   +-- 09_create_backup.png
+|   |   +-- 10_undo_changes.png
+|   |   +-- 11_for_order.png
+|   |   +-- 12_test_result.png
+|   |   +-- 13_PG_Admin_tables.png
+|   |   +-- 14_er_diagram_sql.png
+|   +-- README.md                             # Полная техническая документация
+|
++-- .github/
+|   +-- workflows/                            # CI/CD (опционально)
+|
++-- .gitignore                                # bin, obj, .vs
++-- .gitattributes                            # CRLF, diff
++-- .aiexclude                                # Исключения для AI-IDE Windsurf
++-- .windsurfrules                            # Правила для AI-агента Cascade
++-- Setup.iss                                 # Скрипт установщика Inno Setup
++-- Setup2.iss                                # Альтернативный скрипт установщика
++-- WpfAppWarehouseAccounting.sln             # Файл решения Visual Studio
++-- README.md                                 # Главная страница GitHub
 ---
 
 ## 🗄️ База данных
