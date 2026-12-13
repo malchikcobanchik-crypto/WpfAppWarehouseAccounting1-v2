@@ -195,56 +195,35 @@ erDiagram
     }
     PRODUCTS ||--o{ OPERATIONS : "ProductId"
 
+
 ### 🗄️ Таблицы базы данных
 
-#### Categories (Категории)
-
-| № | Поле | Тип | Описание |
-|---|------|-----|----------|
-| 1 | Id | integer (PK) | Уникальный идентификатор |
-| 2 | Name | varchar(100) | Название категории |
-
-#### Products (Товары)
-
-| № | Поле | Тип | Описание |
-|---|------|-----|----------|
-| 1 | Id | integer (PK) | Уникальный идентификатор |
-| 2 | Name | varchar(250) | Название товара |
-| 3 | Category | varchar(100) | Категория |
-| 4 | Price | numeric(18,2) | Закупочная цена |
-| 5 | MinStock | numeric(18,2) | Минимальный остаток |
-| 6 | CurrentStock | numeric(18,2) | Текущий остаток |
-
-#### Operations (Операции)
-
-| № | Поле | Тип | Описание |
-|---|------|-----|----------|
-| 1 | Id | integer (PK) | Уникальный идентификатор |
-| 2 | ProductId | integer (FK) | Ссылка на товар |
-| 3 | ProductName | varchar(250) | Название товара (история) |
-| 4 | Type | integer | 0 = Приход, 1 = Расход |
-| 5 | Quantity | numeric(18,2) | Количество |
-| 6 | Date | timestamp | Дата и время (UTC) |
-| 7 | Comment | varchar(500) | Комментарий |
-
-#### Builds (Сборки ПК)
-
-| № | Поле | Тип | Описание |
-|---|------|-----|----------|
-| 1 | Id | integer (PK) | Уникальный идентификатор |
-| 2 | Name | varchar(250) | Название сборки |
-| 3 | CreatedDate | timestamp | Дата создания |
-| 4 | TotalPrice | numeric(18,2) | Себестоимость |
-| 5 | ClientPrice | numeric(18,2) | Цена для клиента |
-| 6 | ComponentsJson | text | Компоненты в формате JSON |
-
-#### Settings (Настройки)
-
-| № | Поле | Тип | Описание |
-|---|------|-----|----------|
-| 1 | Id | integer (PK) | Всегда равен 1 |
-| 2 | NextProductId | integer | Следующий ID товара |
-| 3 | NextOperationId | integer | Следующий ID операции |
+| № | Таблица | Поле | Тип | Описание |
+|---|---------|------|-----|----------|
+| 1 | **Categories** | Id | integer (PK) | Уникальный идентификатор |
+| 2 | **Categories** | Name | varchar(100) | Название категории |
+| 3 | **Products** | Id | integer (PK) | Уникальный идентификатор |
+| 4 | **Products** | Name | varchar(250) | Название товара |
+| 5 | **Products** | Category | varchar(100) | Категория |
+| 6 | **Products** | Price | numeric(18,2) | Закупочная цена |
+| 7 | **Products** | MinStock | numeric(18,2) | Минимальный остаток |
+| 8 | **Products** | CurrentStock | numeric(18,2) | Текущий остаток |
+| 9 | **Operations** | Id | integer (PK) | Уникальный идентификатор |
+| 10 | **Operations** | ProductId | integer (FK) | Ссылка на товар |
+| 11 | **Operations** | ProductName | varchar(250) | Название товара (история) |
+| 12 | **Operations** | Type | integer | 0 = Приход, 1 = Расход |
+| 13 | **Operations** | Quantity | numeric(18,2) | Количество |
+| 14 | **Operations** | Date | timestamp | Дата и время (UTC) |
+| 15 | **Operations** | Comment | varchar(500) | Комментарий |
+| 16 | **Builds** | Id | integer (PK) | Уникальный идентификатор |
+| 17 | **Builds** | Name | varchar(250) | Название сборки |
+| 18 | **Builds** | CreatedDate | timestamp | Дата создания |
+| 19 | **Builds** | TotalPrice | numeric(18,2) | Себестоимость |
+| 20 | **Builds** | ClientPrice | numeric(18,2) | Цена для клиента |
+| 21 | **Builds** | ComponentsJson | text | Компоненты в формате JSON |
+| 22 | **Settings** | Id | integer (PK) | Всегда равен 1 |
+| 23 | **Settings** | NextProductId | integer | Следующий ID товара |
+| 24 | **Settings** | NextOperationId | integer | Следующий ID операции |
 
 ---
 
