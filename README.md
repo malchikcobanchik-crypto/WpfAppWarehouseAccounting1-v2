@@ -281,3 +281,99 @@
 Проект содержит **27 юнит-тестов**, покрывающих модели данных и конвертеры.
 
 ### Структура тестов
+
+| № | Файл | Класс | Папка | Тестов | Что проверяет |
+|---|------|-------|-------|--------|---------------|
+| 1 | `ProductTests.cs` | `ProductTests` | Models | 6 | TotalValue, NeedsOrder, PropertyChanged |
+| 2 | `OperationTests.cs` | `OperationTests` | Models | 4 | Значения enum, сохранение свойств |
+| 3 | `CategoryTests.cs` | `CategoryTests` | Models | 2 | Сохранение имени, PropertyChanged |
+| 4 | `PcBuildTests.cs` | `PcBuildTests` | Models | 8 | Имя по умолчанию, JSON сериализация, компоненты |
+| 5 | `ConverterTests.cs` | `OperationTypeConverterTests`, `UtcToLocalConverterTests` | Converters | 7 | Конвертация OperationType, UTC↔Local |
+| | **Итого** | | | **27** | Модели данных + конвертеры |
+
+### Распределение по категориям
+
+| Категория | Файлов | Тестов | Покрытие |
+|-----------|--------|--------|----------|
+| Модели данных (Models) | 4 | 20 | Product, Operation, Category, PcBuild |
+| Конвертеры (Converters) | 1 | 7 | OperationType, UtcToLocal |
+| **Всего** | **5** | **27** | **100% проходят** ✅ |
+
+### Результаты запуска
+✅ Всего тестов: 27
+✅ Пройдено: 27
+❌ Сбоев: 0
+⏱️ Длительность: ~1,7 с
+
+
+### 📸 Скриншот результатов
+
+![Результаты тестов](https://raw.githubusercontent.com/malchikcobanchik-crypto/WpfAppWarehouseAccounting1-v2/master/Docs/Screenshots/12_test_result.png)
+
+### Запуск тестов
+
+| Способ | Команда |
+|--------|---------|
+| **Visual Studio** | Тест → Обозреватель тестов → Запустить все |
+| **Терминал** | `cd WpfAppWarehouseAccounting1.Tests && dotnet test` |
+
+---
+
+## 🤖 AI-инструмент Windsurf
+
+При разработке программы использовалась AI-IDE **Windsurf** (агент Cascade) для ускорения написания кода, генерации юнит-тестов и документации.
+
+### Что делалось с помощью Windsurf
+
+| Задача | Как использовался AI |
+|--------|----------------------|
+| Миграция JSON → PostgreSQL | Генерация моделей EF Core и контекста БД |
+| Написание SqlDataService | Создание CRUD-методов с обработкой ошибок |
+| Юнит-тесты | Генерация 27 тестов для моделей и конвертеров |
+| Исправление ошибок | Анализ ошибок Npgsql (timestamp, конфликт ключей) |
+| Документация | Составление описаний функций и структуры БД |
+
+### Примеры промптов к Windsurf
+
+1. «Создай модель Product для PostgreSQL с полями Name, Category, Price, MinStock, CurrentStock и вычисляемым TotalValue»
+2. «Напиши метод SaveProducts, который обновляет существующие записи, а не удаляет и добавляет заново»
+3. «Исправь ошибку Cannot write DateTime with Kind=Local to PostgreSQL timestamp with time zone»
+4. «Сгенерируй xUnit-тесты для класса Product»
+
+### Конфигурация
+
+Проект содержит файлы:
+
+- **`.windsurfrules`** — правила кодирования для AI-агента (стек, стандарты, запреты)
+- **`.aiexclude`** — список файлов, исключённых из контекста AI (bin, obj, картинки)
+
+### Роль разработчика
+
+AI использовался как ассистент. Вся архитектура, выбор технологий, тестирование и исправление ошибок проводились вручную. Каждая строка кода, сгенерированная AI, проверялась и запускалась в Visual Studio.
+
+---
+
+## 📝 XML-документация кода
+
+Весь код проекта покрыт XML-комментариями (`/// <summary>`), которые:
+
+- Отображаются в **IntelliSense** при наведении курсора
+- Автоматически экспортируются в файл `WpfAppWarehouseAccounting1.xml` при сборке
+- Документируют каждый класс, метод, свойство и параметр
+
+### Пример документации над функцией
+
+```csharp
+/// <summary>
+/// Пересчитывает текущие остатки всех товаров на основе истории операций.
+/// </summary>
+/// <remarks>
+/// Для каждого товара:
+///   incoming = сумма Quantity всех операций Incoming
+///   outgoing = сумма Quantity всех операций Outgoing
+///   CurrentStock = incoming - outgoing
+/// </remarks>
+private void RecalculateStock()
+{
+    // ... код ...
+}
