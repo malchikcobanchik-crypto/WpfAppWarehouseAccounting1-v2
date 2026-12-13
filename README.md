@@ -377,3 +377,90 @@ private void RecalculateStock()
 {
     // ... код ...
 }
+
+### Задокументированные файлы
+
+| № | Файл | Статус |
+|---|------|--------|
+| 1 | `Models/Product.cs` | ✅ |
+| 2 | `Models/Operation.cs` | ✅ |
+| 3 | `Models/Category.cs` | ✅ |
+| 4 | `Models/PcBuild.cs` | ✅ |
+| 5 | `Models/IdSettings.cs` | ✅ |
+| 6 | `Converters/OperationTypeConverter.cs` | ✅ |
+| 7 | `Converters/UtcToLocalConverter.cs` | ✅ |
+| 8 | `Data/WarehouseDbContext.cs` | ✅ |
+| 9 | `Services/DataService.cs` | ✅ |
+| 10 | `Services/DocumentGenerator.cs` | ✅ |
+| 11 | `Services/SqlDataService.cs` | ✅ |
+| 12 | `ViewModels/RelayCommand.cs` | ✅ |
+| 13 | `ViewModels/WarehouseViewModel.cs` | ✅ |
+
+---
+
+## 💾 Резервное копирование
+
+### Встроенное резервное копирование
+
+1. В главном окне нажмите **«💾 Бэкап»**
+2. Выберите папку для сохранения
+3. Программа создаст архив со всеми данными в формате JSON
+
+### Восстановление из бэкапа
+
+1. Нажмите **«📂 Восстановить»**
+2. Выберите файл бэкапа
+3. Подтвердите восстановление
+
+### Резервное копирование через pgAdmin
+
+1. Откройте **pgAdmin 4**
+2. Правый клик на базе **warehouse_pc** → **Backup...**
+3. Выберите формат: **Custom** или **Plain**
+4. Укажите путь для сохранения файла
+
+---
+
+## 🔧 Устранение неполадок
+
+| Проблема | Решение |
+|----------|---------|
+| **Ошибка Npgsql** — «Не удаётся найти сборку Npgsql» | Убедитесь, что PostgreSQL установлен и запущен. Проверьте службу Windows: **PostgreSQL Server** — должна быть в состоянии «Выполняется» |
+| **Ошибка подключения к БД** — «An error occurred while connecting» | Проверьте, что PostgreSQL запущен. Откройте **Службы Windows** → найдите **postgresql-x64-16** → запустите |
+| **Ошибка timestamp** — «Cannot write DateTime with Kind=Local» | В `App.xaml.cs` должна быть строка: `AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);` |
+| **Дубликаты данных после переноса** | В pgAdmin выполните: `TRUNCATE TABLE "Products", "Operations", "Categories", "Builds", "Settings" RESTART IDENTITY CASCADE;` |
+| **Медленная работа при большом количестве товаров** | Создайте индексы в PostgreSQL: `CREATE INDEX idx_products_category ON "Products"("Category");` |
+
+---
+
+## 🛠️ Технологии
+
+| Технология | Версия | Назначение |
+|------------|--------|------------|
+| .NET | 8.0 | Платформа выполнения |
+| WPF | — | Графический интерфейс |
+| Entity Framework Core | 8.0.10 | ORM для PostgreSQL |
+| Npgsql | 8.0.5 | Драйвер PostgreSQL |
+| PostgreSQL | 14+ | Реляционная база данных |
+| DocX (Xceed.Words.NET) | — | Генерация Word-документов |
+| xUnit | 2.6.2 | Фреймворк для тестирования |
+| Moq | 4.20.70 | Мокирование в тестах |
+| Windsurf (Codeium) | — | AI-IDE для разработки |
+| Inno Setup | 6.x | Создание установщика |
+
+---
+
+### Паттерны проектирования
+
+- **MVVM** (Model-View-ViewModel) — разделение логики и интерфейса
+- **Repository Pattern** — абстракция доступа к данным
+- **INotifyPropertyChanged** — уведомление UI об изменениях
+- **RelayCommand** — реализация ICommand для команд
+
+---
+
+## 📄 Лицензия
+
+Программа распространяется **только для некоммерческого использования**.
+
+© 2026 PalychChernyshev. Все права защищены.
